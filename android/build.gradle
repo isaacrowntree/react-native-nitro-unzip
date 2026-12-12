@@ -51,10 +51,13 @@ android {
     // the library compile against minSdk 24 — the classes exist in
     // `android.jar` at compileSdk 36, but a NoClassDefFoundError fires
     // on API 24/25 devices the first time we call `java.nio.file.*`.
-    // Hardcoding here forces the AGP manifest merger to reject any
-    // consumer with `minSdkVersion < 26`, surfacing the requirement at
-    // build time instead of runtime.
-    minSdk = 26
+    // 26 is therefore a floor: below it, the AGP manifest merger rejects
+    // the consumer, surfacing the requirement at build time instead of
+    // runtime. It is not a pin: above it, the library follows the app's
+    // minSdk, as react-native-nitro-modules does. Otherwise CMake's prefab
+    // check refuses to link this library, configured for API 26, against
+    // a NitroModules built for the app's higher API (CXX1214).
+    minSdk = Math.max(26, getExtOrIntegerDefault("minSdkVersion") as Integer)
 
     externalNativeBuild {
       cmake {

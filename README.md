@@ -67,6 +67,8 @@ branch programmatically rather than parsing localised messages.
 
 For a bare React Native app, set `minSdkVersion = 26` in `android/build.gradle`.
 
+26 is a floor: an app with a higher `minSdkVersion` keeps it, and the library builds with the app's value, as `react-native-nitro-modules` does.
+
 ## Quick Example
 
 ```typescript
