@@ -21,7 +21,7 @@ buildscript {
   }
   dependencies {
     classpath "com.android.tools.build:gradle:${rootProject.ext.has('agpVersion') ? rootProject.ext.get('agpVersion') : (project.findProperty('NitroUnzip_agpVersion') ?: '9.3.1')}"
-    classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:${rootProject.ext.has('kotlinVersion') ? rootProject.ext.get('kotlinVersion') : (project.findProperty('NitroUnzip_kotlinVersion') ?: '2.1.21')}"
+    classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:${rootProject.ext.has('kotlinVersion') ? rootProject.ext.get('kotlinVersion') : (project.findProperty('NitroUnzip_kotlinVersion') ?: '2.2.0')}"
   }
 }
 
@@ -167,12 +167,12 @@ dependencies {
   implementation project(":react-native-nitro-modules")
   implementation "org.jetbrains.kotlinx:kotlinx-coroutines-core:${getExtOrDefault('coroutinesVersion') ?: '1.11.0'}"
   // zip4j — needed for password-protected zip/unzip (java.util.zip has no password API)
-  implementation "net.lingala.zip4j:zip4j:${getExtOrDefault('zip4jVersion') ?: '2.11.6'}"
+  implementation "net.lingala.zip4j:zip4j:${getExtOrDefault('zip4jVersion') ?: '2.12.0'}"
 
   // JVM unit tests (no Android framework needed for pure-Kotlin code paths
   // like Zip Slip path validation).
   testImplementation "junit:junit:4.13.2"
-  testImplementation "org.jetbrains.kotlin:kotlin-test-junit:${getExtOrDefault('kotlinVersion') ?: '2.1.21'}"
+  testImplementation "org.jetbrains.kotlin:kotlin-test-junit:${getExtOrDefault('kotlinVersion') ?: '2.2.0'}"
   // Coroutine test dispatcher + runTest for exercising the suspend extract
   // helpers without standing up the Nitro module.
   testImplementation "org.jetbrains.kotlinx:kotlinx-coroutines-test:${getExtOrDefault('coroutinesVersion') ?: '1.11.0'}"
