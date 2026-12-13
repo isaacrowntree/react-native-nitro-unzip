@@ -10,7 +10,8 @@
     "moduleResolution": "bundler",
     "target": "ES2020",
     "esModuleInterop": true,
-    "skipLibCheck": true
+    "skipLibCheck": true,
+    "types": ["jest"]
   },
   "include": [
     "src"
