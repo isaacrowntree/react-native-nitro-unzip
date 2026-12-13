@@ -53,7 +53,7 @@ branch programmatically rather than parsing localised messages.
 
 ### Platform configuration
 
-**iOS.** The library depends on `SSZipArchive`, which requires iOS 15.5+. Ensure your app's Podfile (or Expo `Podfile.properties.json`) sets `ios.deploymentTarget` to `15.5` or higher. Expo SDK 57 already floors this at 16.4, so no action is needed there.
+**iOS.** The library depends on `SSZipArchive`, which requires iOS 15.5+. Ensure your app's Podfile (or Expo `Podfile.properties.json`) sets `ios.deploymentTarget` to `15.5` or higher. Expo SDK 57 and 58 already floor this at 16.4, so no action is needed there.
 
 **Android.** The library hard-requires `minSdkVersion 26` (the extraction path uses `java.nio.file`). The manifest merger rejects a lower value at build time rather than crashing on device, so set it explicitly. With Expo, use `expo-build-properties`:
 

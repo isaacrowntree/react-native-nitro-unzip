@@ -36,7 +36,9 @@
             "minSdkVersion": 26
           }
         }
-      ]
+      ],
+      "expo-asset",
+      "expo-status-bar"
     ]
   }
 }
