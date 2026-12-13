@@ -1,5 +1,23 @@
 # Changelog
 
+## Unreleased
+
+### Bug fixes
+
+- **Android**: the build failed for any app whose `minSdkVersion` is above 26, with `CXX1214 … User has minSdkVersion 26 but library was built for 28 [//react-native-nitro-modules/NitroModules]` (#8). The library pinned `minSdk = 26`, while `react-native-nitro-modules` builds with the app's `minSdkVersion`, so CMake's prefab check refused to link the two. The library now reads the same value and keeps 26 as a floor: an app below 26 is still rejected by the manifest merger at build time, and the `java.nio.file` guarantee from 0.4.0 holds. Thanks to @xD3CODER (#9).
+
+### Dependencies
+
+- **Peer dependency**: `react-native-nitro-modules` moves from `^0.37.0` to `^0.37.2`, and the bindings are regenerated with nitrogen 0.37.2.
+- **Android**: zip4j 2.11.6 → 2.12.0. It is mostly a security release: symlink entries pointing outside the output directory are now rejected by zip4j itself, along with overlapping entries, entries larger than their declared size, and oversized headers. This library never used zip4j's own extraction for writes: it validates every entry path itself and writes through NIO with `NOFOLLOW_LINKS`, so these checks add defence in depth rather than fix a known hole here. AES and PBKDF2 now go through the platform's JCA providers; the password round trip passes end to end on Android.
+- **Android toolchain fallbacks**: Kotlin 2.1.21 → 2.2.0 and compileSdk 36 → 37, matching React Native 0.88. AGP 9.3.1 and NDK 29 are unchanged, matching `react-native-nitro-modules` 0.37.2. As before, an app's own `rootProject.ext` values win.
+- **Node**: `engines.node` moves from `>=20.19.0` to `^22.22.2 || ^24.15.0 || >=26.0.0`. Node 20 is end-of-life, React Native 0.88 already requires Node 22.13+, and the build tooling (react-native-builder-bob 0.44, release-it 21.2) requires 22.22.2+.
+- The example app moves to Expo SDK 58 (React Native 0.88.2); dev tooling moves to TypeScript 6.0, ESLint 10.17, Jest 30.5 and the latest Babel 7. TypeScript 7 and Babel 8 are held back: typescript-eslint supports TypeScript only up to 6.0, and builder-bob and the React Native toolchain still require Babel 7.
+
+### CI
+
+- CI now also builds the native library as an app at `minSdkVersion` 28 would. The example app sits at the API 26 floor, which hid #8.
+
 ## 0.6.0 — 2026 toolchain baseline, Swift 6 concurrency fixes
 
 ### Breaking changes
